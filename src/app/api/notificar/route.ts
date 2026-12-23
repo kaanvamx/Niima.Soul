@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     </div>`;
     if (!key) return NextResponse.json({ ok: false, motivo: "Falta RESEND_API_KEY" }, { status: 200 });
     const to = correoCliente ? [destino, correoCliente] : [destino];
-    const r = await fetch("https://https://resend.com/emails", {
+    const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: "NIIMA.soul <onboarding@resend.dev>", to, subject: `${asunto} (${folioNota || ""})`, html }),
