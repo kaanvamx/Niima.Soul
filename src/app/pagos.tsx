@@ -2,9 +2,9 @@
 import { useState } from "react";
 
 export const DATOS_PAGO = {
-  stripe: "https://buy.stripe.com/dRmbJ13a261390MfE96sw00",
-  mercadopago: "https://link.mercadopago.com.mx/nuumexicoyrutahongos",
-  paypal: "https://www.paypal.com/ncp/payment/CH8XN7XVFAQDA",
+  stripe: "https://stripe.com",
+  mercadopago: "https://mercadopago.com.mx",
+  paypal: "https://paypal.com",
   clabe: "722969017791994196",
   beneficiario: "Silviano Eleuterio Garcia Gonzalez",
   institucion: "Mercado Pago W",
@@ -13,7 +13,7 @@ export const DATOS_PAGO = {
 };
 
 export const waUrl = (mensaje: string) =>
-  "https://wa.me/" + DATOS_PAGO.whatsapp + "?text=" + encodeURIComponent(mensaje);
+  "https://wa.me" + DATOS_PAGO.whatsapp + "?text=" + encodeURIComponent(mensaje);
 
 export async function notificarCorreo(asunto: string, datos: Record<string, string | number>) {
   const folioNota = "NIIMA-" + Date.now().toString().slice(-6);
@@ -29,13 +29,11 @@ export async function notificarCorreo(asunto: string, datos: Record<string, stri
   return { folioNota };
 }
 
-function abrirNotaLimpia(info: {
+function descargarNota(info: {
   programa: string; fecha: string; personas: number; metodo: string; monto: string; archivo: string;
 }) {
-  const w = window.open("", "_blank", "width=720,height=840");
-  if (!w) return;
   const folio = "NIIMA-" + Date.now().toString().slice(-6);
-  w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Nota ${folio} — NIIMA.soul</title>
+  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Nota ${folio} — NIIMA.soul</title>
   <style>
     @page { size: letter; margin: 22mm; }
     body { font-family: Georgia, serif; color: #182024; background: #fff; margin: 0; padding: 32px; line-height: 1.55; }
@@ -62,9 +60,16 @@ function abrirNotaLimpia(info: {
       WhatsApp: +52 953 128 5659 · Correo: ${DATOS_PAGO.correo}<br>
       Si requieres factura fiscal (CFDI), comparte tu Constancia de Situación Fiscal por correo o WhatsApp.
     </div>
-    <script>window.onload = function(){ window.print(); };</script>
-  </body></html>`);
-  w.document.close();
+  </body></html>`;
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `Nota-${folio}.html`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
 export function BloquePagos({
@@ -74,21 +79,32 @@ export function BloquePagos({
 }) {
   const [pasarela, setPasarela] = useState<"stripe" | "mercadopago" | "paypal">("stripe");
   const [archivo, setArchivo] = useState("");
+  const [copiada, setCopiada] = useState(false);
   const monto = "$" + new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 }).format(anticipo) + " MXN";
   const msg = `Hola, adjunto mi comprobante (${archivo || "por enviar"}) de primera reservación (12%: ${monto}) para ${programa}. Fecha tentativa: ${fecha || "Por definir"}. Participantes: ${personas}. Método: ${metodo}${metodo === "Enlace de pago" ? " (" + pasarela + ")" : ""}.`;
   const etiquetas = { stripe: "Stripe", mercadopago: "Mercado Pago", paypal: "PayPal" };
+  const copiarClabe = async () => {
+    try { await navigator.clipboard.writeText(DATOS_PAGO.clabe); } catch {}
+    setCopiada(true);
+    setTimeout(() => setCopiada(false), 2000);
+  };
   return (
     <div className="space-y-4 border-t border-white/15 pt-4 text-xs leading-relaxed">
       <div className="space-y-2.5">
         <p className="f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4]">Paso 1 · Realiza tu pago ({monto})</p>
-        {metodo === "Transferencia" && (
-          <div className="space-y-1 text-[#F2ECE4]/85">
-            <p>CLABE: <span className="f-mono text-[#F2ECE4] select-all">{DATOS_PAGO.clabe}</span></p>
+        {metodo === "Transferencia" ? (
+          <div className="space-y-1.5 text-[#F2ECE4]/85">
+            <div className="flex flex-wrap items-center gap-3">
+              <p>CLABE: <span className="f-mono text-[#F2ECE4] select-all">{DATOS_PAGO.clabe}</span></p>
+              <button type="button" onClick={copiarClabe}
+                className="border border-[#E8D5C4]/35 px-2.5 py-1 f-mono text-[9px] uppercase tracking-[0.12em] text-[#E8D5C4] hover:border-[#9C6B73] hover:text-[#F2ECE4] cursor-pointer">
+                {copiada ? "Copiada" : "Copiar CLABE"}
+              </button>
+            </div>
             <p>Beneficiario: {DATOS_PAGO.beneficiario}</p>
             <p>Institución: {DATOS_PAGO.institucion}</p>
           </div>
-        )}
-        {metodo === "Enlace de pago" && (
+        ) : (
           <div className="space-y-2.5">
             <div className="flex flex-wrap gap-x-5 gap-y-2">
               {(["stripe", "mercadopago", "paypal"] as const).map((k) => (
@@ -103,9 +119,6 @@ export function BloquePagos({
               Pagar con {etiquetas[pasarela]}
             </a>
           </div>
-        )}
-        {metodo === "Efectivo" && (
-          <p className="text-[#F2ECE4]/80">Adjunta tu recibo o captura de acuerdo previo por WhatsApp.</p>
         )}
       </div>
 
@@ -124,9 +137,9 @@ export function BloquePagos({
 
       <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-3">
         <button type="button"
-          onClick={() => abrirNotaLimpia({ programa, fecha, personas, metodo: metodo === "Enlace de pago" ? `Enlace (${etiquetas[pasarela]})` : metodo, monto, archivo })}
+          onClick={() => descargarNota({ programa, fecha, personas, metodo: metodo === "Enlace de pago" ? `Enlace (${etiquetas[pasarela]})` : metodo, monto, archivo })}
           className="bg-transparent border-0 p-0 f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] hover:text-[#F2ECE4] cursor-pointer">
-          Descargar nota PDF
+          Descargar nota
         </button>
         <a href={waUrl(msg)} target="_blank" rel="noopener noreferrer"
           className="inline-block f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] underline underline-offset-4 decoration-[#9C6B73] hover:text-[#F2ECE4]">

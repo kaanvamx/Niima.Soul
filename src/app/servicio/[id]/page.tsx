@@ -148,7 +148,7 @@ export default function ServicioPage({ params }: { params: Promise<{ id: string 
                   <label className="space-y-1 block"><span className="f-mono text-[10px] uppercase text-[#F2ECE4]/60">Participantes</span><input type="number" min={1} max={25} value={personas} onChange={(e) => setPersonas(Math.max(1, Number(e.target.value) || 1))} className="w-full bg-transparent border-b border-white/25 py-2 outline-none" /></label>
                 </div>
                 <select value={pago} onChange={(e) => setPago(e.target.value)} className="w-full bg-[#1C2A30] py-2.5 px-2 outline-none">
-                  <option value="Transferencia">Transferencia</option><option value="Enlace de pago">Enlace de pago</option><option value="Efectivo">Efectivo</option>
+                  <option value="Transferencia">Transferencia</option><option value="Enlace de pago">Enlace de pago</option>
                 </select>
                 <label className="flex gap-2 text-[#F2ECE4]/85"><input type="checkbox" checked={anticipada} onChange={(e) => setAnticipada(e.target.checked)} /> Reserva anticipada (-10%)</label>
                 <p className="f-mono text-[#E8D5C4]">Total: ${total.toLocaleString("es-MX")} MXN · Primera reservación 12%: ${anticipo.toLocaleString("es-MX")} MXN</p>
