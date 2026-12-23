@@ -3,7 +3,7 @@ import { useState } from "react";
 
 export const DATOS_PAGO = {
   stripe: "https://buy.stripe.com/dRmbJ13a261390MfE96sw00",
-  mercadopago: "https://https://mercadopago.com.mx/nuumexicoyrutahongos",
+  mercadopago: "https://link.mercadopago.com.mx/nuumexicoyrutahongos",
   paypal: "https://www.paypal.com/ncp/payment/CH8XN7XVFAQDA",
   clabe: "722969017791994196",
   beneficiario: "Silviano Eleuterio Garcia Gonzalez",
