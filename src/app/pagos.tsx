@@ -171,6 +171,7 @@ export function BloquePagos({
           className="inline-block f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] underline underline-offset-4 decoration-[#9C6B73] hover:text-[#F2ECE4]">
           Enviar a WhatsApp
         </a>
+        <a href={`mailto:${DATOS_PAGO.correo}?subject=${encodeURIComponent("Comprobante NIIMA.soul - " + programa)}&body=${encodeURIComponent(msg)}`} className="inline-block f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] underline underline-offset-4 decoration-[#9C6B73] hover:text-[#F2ECE4]">Enviar por correo</a>
       </div>
     </div>
   );
