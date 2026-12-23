@@ -75,7 +75,7 @@ function descargarNota(info: {
   ];
 
   let pdf = "%PDF-1.4\n";
-  const offsets: number[] =;
+  const offsets: number[] = [0];
   for (const obj of objs) {
     offsets.push(pdf.length);
     pdf += obj;
