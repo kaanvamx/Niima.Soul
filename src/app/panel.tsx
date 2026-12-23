@@ -165,7 +165,7 @@ export function PanelNiima({
                   <input type="number" min={1} max={25} value={personas} onChange={(e) => setPersonas(Math.max(1, Number(e.target.value) || 1))} className="bg-transparent border-b border-white/25 py-2 outline-none" />
                 </div>
                 <div className="flex flex-wrap gap-5">
-                  {["Transferencia", "Enlace de pago", "Efectivo"].map((m) => (
+                  {["Transferencia", "Enlace de pago"].map((m) => (
                     <button key={m} type="button" onClick={() => setPago(m)} className={`f-serif text-xl bg-transparent border-0 p-0 cursor-pointer ${pago === m ? "text-[#F2ECE4]" : "text-transparent [-webkit-text-stroke:0.7px_rgba(242,236,228,0.45)] hover:text-[#E8D5C4]"}`}>{m}</button>
                   ))}
                 </div>

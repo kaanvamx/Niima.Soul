@@ -29,43 +29,69 @@ export async function notificarCorreo(asunto: string, datos: Record<string, stri
   return { folioNota };
 }
 
+function limpiarPdf(txt: string) {
+  return txt
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^\x20-\x7E]/g, " ")
+    .replace(/\\/g, "\\\\")
+    .replace(/\(/g, "\\(")
+    .replace(/\)/g, "\\)");
+}
+
 function descargarNota(info: {
   programa: string; fecha: string; personas: number; metodo: string; monto: string; archivo: string;
 }) {
   const folio = "NIIMA-" + Date.now().toString().slice(-6);
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Nota ${folio} — NIIMA.soul</title>
-  <style>
-    @page { size: letter; margin: 22mm; }
-    body { font-family: Georgia, serif; color: #182024; background: #fff; margin: 0; padding: 32px; line-height: 1.55; }
-    .top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #d8cfc4; padding-bottom: 14px; margin-bottom: 24px; }
-    .brand { font-size: 24px; letter-spacing: 0.08em; }
-    .folio { font-family: monospace; font-size: 11px; color: #6c6258; text-transform: uppercase; }
-    table { width: 100%; border-collapse: collapse; margin: 18px 0; font-family: sans-serif; font-size: 13px; }
-    td { padding: 10px 4px; border-bottom: 1px solid #ece6de; }
-    td:first-child { color: #6c6258; width: 42%; }
-    .total { font-family: Georgia, serif; font-size: 20px; margin-top: 16px; }
-    .foot { margin-top: 28px; font-family: sans-serif; font-size: 11px; color: #6c6258; border-top: 1px solid #ece6de; padding-top: 12px; }
-  </style></head><body>
-    <div class="top"><div class="brand">NIIMA.soul</div><div class="folio">Nota ${folio}</div></div>
-    <table>
-      <tr><td>Experiencia o programa</td><td>${info.programa}</td></tr>
-      <tr><td>Fecha tentativa</td><td>${info.fecha || "Por definir"}</td></tr>
-      <tr><td>Participantes</td><td>${info.personas}</td></tr>
-      <tr><td>Método de pago</td><td>${info.metodo}</td></tr>
-      <tr><td>Comprobante adjunto</td><td>${info.archivo || "Pendiente"}</td></tr>
-    </table>
-    <p class="total">Primera reservación (12%): ${info.monto}</p>
-    <div class="foot">
-      Sil García (NIIMA.soul) · Agua de sol s/n, 2da Manzana, Barrio San Diego, Heroica Ciudad de Tlaxiaco, Oaxaca, C.P. 69800.<br>
-      WhatsApp: +52 953 128 5659 · Correo: ${DATOS_PAGO.correo}<br>
-      Si requieres factura fiscal (CFDI), comparte tu Constancia de Situación Fiscal por correo o WhatsApp.
-    </div>
-  </body></html>`;
-  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const lineas: Array<[string, number, number, string]> = [
+    ["F2", 22, 720, "NIIMA.soul"],
+    ["F1", 10, 720, "Nota " + folio],
+    ["F1", 11, 668, "Experiencia o programa: " + info.programa],
+    ["F1", 11, 644, "Fecha tentativa: " + (info.fecha || "Por definir")],
+    ["F1", 11, 620, "Participantes: " + String(info.personas)],
+    ["F1", 11, 596, "Metodo de pago: " + info.metodo],
+    ["F1", 11, 572, "Comprobante adjunto: " + (info.archivo || "Pendiente")],
+    ["F2", 16, 526, "Primera reservacion (12%): " + info.monto],
+    ["F1", 9, 468, "Sil Garcia (NIIMA.soul) - Barrio San Diego, Tlaxiaco, Oaxaca, C.P. 69800"],
+    ["F1", 9, 452, "WhatsApp: +52 953 128 5659  |  Correo: " + DATOS_PAGO.correo],
+    ["F1", 9, 436, "Para factura fiscal (CFDI), envia tu Constancia de Situacion Fiscal."],
+  ];
+  const ops = [
+    "0.84 0.81 0.77 RG 0.8 w 54 704 m 558 704 l S",
+    "0.92 0.90 0.87 RG 0.6 w 54 494 m 558 494 l S",
+    ...lineas.map(([font, size, y, text], i) => {
+      const x = i === 1 ? 450 : 54;
+      return `BT /${font} ${size} Tf 0.09 0.12 0.14 rg 1 0 0 1 ${x} ${y} Tm (${limpiarPdf(text)}) Tj ET`;
+    }),
+  ].join("\n");
+
+  const objs = [
+    "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+    "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+    "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>\nendobj\n",
+    "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+    "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>\nendobj\n",
+    `6 0 obj\n<< /Length ${ops.length} >>\nstream\n${ops}\nendstream\nendobj\n`,
+  ];
+
+  let pdf = "%PDF-1.4\n";
+  const offsets: number[] =;
+  for (const obj of objs) {
+    offsets.push(pdf.length);
+    pdf += obj;
+  }
+  const xrefPos = pdf.length;
+  pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+  for (let i = 1; i < offsets.length; i++) {
+    pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+  }
+  pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
+
+  const blob = new Blob([pdf], { type: "application/pdf" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `Nota-${folio}.html`;
+  a.download = `Nota-${folio}.pdf`;
   document.body.appendChild(a);
   a.click();
   a.remove();
