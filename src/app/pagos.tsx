@@ -2,9 +2,9 @@
 import { useState } from "react";
 
 export const DATOS_PAGO = {
-  stripe: "https://stripe.com",
-  mercadopago: "https://mercadopago.com.mx",
-  paypal: "https://paypal.com",
+  stripe: "https://buy.stripe.com/dRmbJ13a261390MfE96sw00",
+  mercadopago: "https://https://mercadopago.com.mx/nuumexicoyrutahongos",
+  paypal: "https://www.paypal.com/ncp/payment/CH8XN7XVFAQDA",
   clabe: "722969017791994196",
   beneficiario: "Silviano Eleuterio Garcia Gonzalez",
   institucion: "Mercado Pago W",
@@ -13,7 +13,7 @@ export const DATOS_PAGO = {
 };
 
 export const waUrl = (mensaje: string) =>
-  "https://wa.me" + DATOS_PAGO.whatsapp + "?text=" + encodeURIComponent(mensaje);
+  "https://wa.me/" + DATOS_PAGO.whatsapp + "?text=" + encodeURIComponent(mensaje);
 
 export async function notificarCorreo(asunto: string, datos: Record<string, string | number>) {
   const folioNota = "NIIMA-" + Date.now().toString().slice(-6);
