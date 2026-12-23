@@ -52,7 +52,7 @@ function descargarNota(info: {
     ["F1", 11, 596, "Metodo de pago: " + info.metodo],
     ["F1", 11, 572, "Comprobante adjunto: " + (info.archivo || "Pendiente")],
     ["F2", 16, 526, "Primera reservacion (12%): " + info.monto],
-    ["F1", 9, 468, "Sil Garcia (NIIMA.soul) - Barrio San Diego, Tlaxiaco, Oaxaca, C.P. 69800"],
+    ["F1", 9, 468, "Mixteca alta Oaxaca, Mexico"],
     ["F1", 9, 452, "WhatsApp: +52 953 128 5659  |  Correo: " + DATOS_PAGO.correo],
     ["F1", 9, 436, "Para factura fiscal (CFDI), envia tu Constancia de Situacion Fiscal."],
   ];
