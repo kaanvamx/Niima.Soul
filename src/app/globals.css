@@ -1,0 +1,7 @@
+@import "tailwindcss";
+html, body { margin: 0; padding: 0; background: #F2ECE4; color: #486B78; font-family: var(--font-instrument), system-ui, sans-serif; scroll-behavior: smooth; }
+.f-serif { font-family: var(--font-piazzolla), Georgia, serif; letter-spacing: -0.02em; }
+.f-mono { font-family: var(--font-martian), ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: 0.06em; }
+.glass { background: rgba(34, 52, 59, 0.94); backdrop-filter: blur(18px); border: 1px solid rgba(242, 236, 228, 0.2); color: #F2ECE4; }
+.hana-img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22,1,.36,1); }
+.hana-card:hover .hana-img { transform: scale(1.045); }
