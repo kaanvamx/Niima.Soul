@@ -15,8 +15,8 @@ export default function HomePage() {
   const [fin, setFin] = useState(false);
   useEffect(() => { const onS = () => setNavOp(Math.max(0, 1 - window.scrollY / 380)); setFin(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 90); window.addEventListener("scroll", onS, { passive: true }); return () => window.removeEventListener("scroll", onS); }, []);
   const [modal, setModal] = useState<{ tab: Tab; id: string } | null>(null);
-  return (
-    <main onMouseMove={(e) => { setCur((c) => ({ ...c, x: e.clientX, y: e.clientY })); if (e.clientY > window.innerHeight - 64) setFin(true); else if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 90) setFin(false); }} className="bg-[#0F1315] text-[#F2ECE4] overflow-x-hidden">
+  return (<><div aria-hidden="true" className="niima-hojas" />
+    <main onMouseMove={(e) => { setCur((c) => ({ ...c, x: e.clientX, y: e.clientY })); if (e.clientY > window.innerHeight - 64) setFin(true); else if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 90) setFin(false); }} className="bg-[#2C3325] text-[#F2ECE4] overflow-x-hidden">
       {cur.txt && (
         <div style={{ transform: `translate(${cur.x + 16}px, ${cur.y + 16}px)` }}
           className="hidden md:block fixed top-0 left-0 z-50 pointer-events-none bg-[#F2ECE4] text-[#0F1315] f-mono text-[10px] uppercase px-3 py-1">
@@ -32,9 +32,9 @@ export default function HomePage() {
             {menuOpen && (
               <div className="glass absolute left-0 top-full w-48 rounded-lg p-2 flex flex-col gap-1 text-left">
                 <button type="button" onClick={() => { setModal({ tab: "catalogo", id: "sentidos" }); setMenuOpen(false); }} className="px-3 py-2 text-left hover:bg-white/10 rounded cursor-pointer">Camino interior</button>
-              <a href="/contacto" className="normal-case px-3 py-2 hover:bg-white/10 rounded block">Contacto</a>
                 <button type="button" onClick={() => { setModal({ tab: "capacitacion", id: "cap-liderazgo" }); setMenuOpen(false); }} className="px-3 py-2 text-left hover:bg-white/10 rounded cursor-pointer">Formación</button>
                 <button type="button" onClick={() => { setModal({ tab: "comunidad", id: "sentidos" }); setMenuOpen(false); }} className="px-3 py-2 text-left hover:bg-white/10 rounded cursor-pointer">Alianzas</button>
+              <a href="/contacto" className="normal-case px-3 py-2 hover:bg-white/10 rounded block">Contacto</a>
                 <button type="button" onClick={() => { setModal({ tab: "legal", id: "sentidos" }); setMenuOpen(false); }} className="px-3 py-2 text-left hover:bg-white/10 rounded cursor-pointer">Legal</button>
               </div>
             )}
@@ -66,7 +66,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-      <footer onMouseLeave={() => { if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 90) setFin(false); }} style={{ opacity: fin ? 1 : 0, pointerEvents: fin ? "auto" : "none" }} className="fixed bottom-0 inset-x-0 z-20 bg-[#0F1315]/90 backdrop-blur-md transition-opacity duration-500 px-6 md:px-10 py-8 border-t border-white/10 flex flex-wrap justify-between gap-4 f-mono text-[10px] uppercase text-[#F2ECE4]/65">
+      <footer onMouseLeave={() => { if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 90) setFin(false); }} style={{ opacity: fin ? 1 : 0, pointerEvents: fin ? "auto" : "none" }} className="fixed bottom-0 inset-x-0 z-20 bg-[#2C3325]/90 backdrop-blur-md transition-opacity duration-500 px-6 md:px-10 py-8 border-t border-white/10 flex flex-wrap justify-between gap-4 f-mono text-[10px] uppercase text-[#F2ECE4]/65">
         <span>Tlaxiaco, Oaxaca · +52 953 128 5659</span>
         <div className="flex gap-5">
           <button onClick={() => setModal({ tab: "comunidad", id: "sentidos" })} className="cursor-pointer hover:text-[#F2ECE4]">Alianzas</button>
@@ -75,5 +75,4 @@ export default function HomePage() {
       </footer>
       {modal && <PanelNiima tabInicial={modal.tab} progInicial={modal.id} fechaInicial="" personasInicial={2} onCerrar={() => setModal(null)} />}
     </main>
-  );
-}
+  );</>);}

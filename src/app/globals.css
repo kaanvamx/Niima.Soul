@@ -5,3 +5,18 @@ html, body { margin: 0; padding: 0; background: #F2ECE4; color: #486B78; font-fa
 .glass { background: rgba(34, 52, 59, 0.94); backdrop-filter: blur(18px); border: 1px solid rgba(242, 236, 228, 0.2); color: #F2ECE4; }
 .hana-img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.22,1,.36,1); }
 .hana-card:hover .hana-img { transform: scale(1.045); }
+
+@keyframes niimaHoja {
+  0% { transform: translateY(-18vh) rotate(0deg); }
+  50% { transform: translateY(8vh) rotate(180deg); }
+  100% { transform: translateY(34vh) rotate(360deg); }
+}
+.niima-hojas {
+  position: fixed;
+  inset: -25vh -10vw;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.14;
+  background: url("/images/hojas-fondo.png") center / cover repeat-y;
+  animation: niimaHoja 42s linear infinite;
+}
