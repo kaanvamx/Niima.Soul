@@ -119,6 +119,7 @@ export function BloquePagos({
   };
   const bajarPdf = () => { descargarNota({ folio: folioFijo, programa, fecha, personas, metodo: metodo === "Enlace de pago" ? `Enlace (${etiquetas[pasarela]})` : metodo, monto, archivo }); };
   const enviarWhatsApp = () => { window.open(waUrl(msg), "_blank", "noopener,noreferrer"); setTimeout(bajarPdf, 250); };
+  const completarWa = (el: HTMLAnchorElement) => { const fm = el.closest("form"); const fd = fm ? new FormData(fm) : null; const extra = fd ? ` Folio: ${folioFijo}. Nombre: ${fd.get("nombre") || ""}. Correo: ${fd.get("correo") || ""}. WhatsApp: ${fd.get("whatsapp") || ""}.` : ""; el.href = waUrl(msg + extra); };
   return (
     <div className="space-y-4 border-t border-white/15 pt-4 text-xs leading-relaxed">
       <div className="space-y-2.5">
@@ -172,13 +173,14 @@ export function BloquePagos({
           className="bg-transparent border-0 p-0 f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] hover:text-[#F2ECE4] cursor-pointer">
           Descargar nota
         </button>
-        <a href={waUrl(msg)} target="_blank" rel="noopener noreferrer" className="inline-block f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] underline underline-offset-4 decoration-[#9C6B73] hover:text-[#F2ECE4]">Enviar a WhatsApp</a>
+        <a href={waUrl(msg)} onClick={(e) => completarWa(e.currentTarget)} target="_blank" rel="noopener noreferrer" className="inline-block f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] underline underline-offset-4 decoration-[#9C6B73] hover:text-[#F2ECE4]">Enviar a WhatsApp</a>
       </div>
     </div>
   );
 }
 
 export function WhatsAppFlotante() {
+
 
 
   return (
