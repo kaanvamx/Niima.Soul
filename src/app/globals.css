@@ -43,6 +43,7 @@ html, body { margin: 0; padding: 0; background: #F2ECE4; color: #486B78; font-fa
   animation: niimaTitulo 3.4s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
 }
 .niima-cine {
+  filter: contrast(1.07) saturate(1.06) brightness(1.03);
   animation: niimaCine 18s ease-in-out infinite;
 }
 
