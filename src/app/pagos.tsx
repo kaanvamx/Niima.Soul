@@ -40,9 +40,9 @@ function limpiarPdf(txt: string) {
 }
 
 function descargarNota(info: {
-  programa: string; fecha: string; personas: number; metodo: string; monto: string; archivo: string;
+  folio?: string; programa: string; fecha: string; personas: number; metodo: string; monto: string; archivo: string;
 }) {
-  const folio = "NIIMA-" + Date.now().toString().slice(-6);
+  const folio = info.folio || "NIIMA-" + Date.now().toString().slice(-6);
   const lineas: Array<[string, number, number, string]> = [
     ["F2", 22, 720, "NIIMA.soul"],
     ["F1", 10, 720, "Nota " + folio],
@@ -105,7 +105,7 @@ export function BloquePagos({
 }) {
   const [pasarela, setPasarela] = useState<"stripe" | "mercadopago" | "paypal">("stripe");
   const [archivo, setArchivo] = useState(""); const [compFile, setCompFile] = useState<File | null>(null);
-  const [copiada, setCopiada] = useState(false);
+  const [copiada, setCopiada] = useState(false); const [folioFijo] = useState(() => "NIIMA-" + Date.now().toString().slice(-6));
   const monto = "$" + new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 }).format(anticipo) + " MXN";
   const msg = `Hola, adjunto mi comprobante (${archivo || "por enviar"}) de primera reservación (12%: ${monto}) para ${programa}. Fecha tentativa: ${fecha || "Por definir"}. Participantes: ${personas}. Método: ${metodo}${metodo === "Enlace de pago" ? " (" + pasarela + ")" : ""}.`;
   const etiquetas = { stripe: "Stripe", mercadopago: "Mercado Pago", paypal: "PayPal" };
@@ -114,8 +114,8 @@ export function BloquePagos({
     setCopiada(true);
     setTimeout(() => setCopiada(false), 2000);
   };
-  const bajarPdf = () => { descargarNota({ programa, fecha, personas, metodo: metodo === "Enlace de pago" ? `Enlace (${etiquetas[pasarela]})` : metodo, monto, archivo }); };
-  const enviarWhatsApp = () => { bajarPdf(); window.open(waUrl(msg), "_blank", "noopener,noreferrer"); };
+  const bajarPdf = () => { descargarNota({ folio: folioFijo, programa, fecha, personas, metodo: metodo === "Enlace de pago" ? `Enlace (${etiquetas[pasarela]})` : metodo, monto, archivo }); };
+  const enviarWhatsApp = () => { window.open(waUrl(msg), "_blank", "noopener,noreferrer"); setTimeout(bajarPdf, 250); };
   return (
     <div className="space-y-4 border-t border-white/15 pt-4 text-xs leading-relaxed">
       <div className="space-y-2.5">
