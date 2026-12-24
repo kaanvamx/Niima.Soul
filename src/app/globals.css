@@ -27,8 +27,8 @@ html, body { margin: 0; padding: 0; background: #F2ECE4; color: #486B78; font-fa
   100% { stroke-dashoffset: 0; fill-opacity: 1; }
 }
 @keyframes niimaTitulo {
-  0% { opacity: 0; letter-spacing: 0.34em; transform: translateY(10px); }
-  100% { opacity: 1; letter-spacing: 0.16em; transform: translateY(0); }
+  0% { opacity: 0; filter: blur(8px); transform: translateY(22px) scale(0.96); text-shadow: 0 0 0 transparent; }
+  100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); text-shadow: 0 6px 28px rgba(232,213,196,0.35); }
 }
 @keyframes niimaCine {
   0% { transform: scale(1.02) translate3d(-1.4%, 0.6%, 0); }
