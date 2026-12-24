@@ -20,3 +20,28 @@ html, body { margin: 0; padding: 0; background: #F2ECE4; color: #486B78; font-fa
   background: url("/images/hojas-fondo.png") center / cover repeat-y;
   animation: niimaHoja 42s linear infinite;
 }
+
+@keyframes niimaTrazo {
+  0% { stroke-dashoffset: 340; fill-opacity: 0; }
+  65% { stroke-dashoffset: 0; fill-opacity: 0.15; }
+  100% { stroke-dashoffset: 0; fill-opacity: 1; }
+}
+@keyframes niimaTitulo {
+  0% { opacity: 0; letter-spacing: 0.34em; transform: translateY(10px); }
+  100% { opacity: 1; letter-spacing: 0.16em; transform: translateY(0); }
+}
+@keyframes niimaCine {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+  100% { transform: scale(1); }
+}
+.niima-logo-trazo {
+  stroke-dasharray: 340;
+  animation: niimaTrazo 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.niima-texto-anim {
+  animation: niimaTitulo 1.4s ease-out 0.65s both;
+}
+.niima-cine {
+  animation: niimaCine 26s ease-in-out infinite;
+}

@@ -1,4 +1,5 @@
 "use client";
+import { PortadaCine } from "./portada-cine";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ESCENAS } from "./clima";
@@ -15,7 +16,7 @@ export default function HomePage() {
   const [fin, setFin] = useState(false);
   useEffect(() => { const onS = () => setNavOp(Math.max(0, 1 - window.scrollY / 380)); setFin(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 90); window.addEventListener("scroll", onS, { passive: true }); return () => window.removeEventListener("scroll", onS); }, []);
   const [modal, setModal] = useState<{ tab: Tab; id: string } | null>(null);
-  return (<><div aria-hidden="true" className="niima-hojas" />
+  return (<><div aria-hidden="true" className="niima-hojas" /><PortadaCine />
     <main onMouseMove={(e) => { setCur((c) => ({ ...c, x: e.clientX, y: e.clientY })); if (e.clientY > window.innerHeight - 64) setFin(true); else if (window.scrollY + window.innerHeight < document.documentElement.scrollHeight - 90) setFin(false); }} className="bg-[#2C3325] text-[#F2ECE4] overflow-x-hidden">
       {cur.txt && (
         <div style={{ transform: `translate(${cur.x + 16}px, ${cur.y + 16}px)` }}
