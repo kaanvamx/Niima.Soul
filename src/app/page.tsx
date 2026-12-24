@@ -24,9 +24,9 @@ export default function HomePage() {
           {cur.txt}
         </div>
       )}
-      <section className="relative h-screen w-full overflow-hidden bg-[#486B78]">
+      <div>
 
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0F1315]/55 via-transparent to-[#0F1315]/30" />
+        
                 <nav style={{ opacity: navOp, pointerEvents: navOp < 0.08 ? "none" : "auto" }} className="fixed top-0 inset-x-0 z-30 transition-opacity duration-200 grid grid-cols-3 items-center px-6 md:px-10 py-6 f-mono text-[10px] uppercase">
           <div className="relative justify-self-start" onMouseEnter={() => setMenuOpen(true)} onMouseLeave={() => setMenuOpen(false)}>
             <button type="button" onClick={() => setMenuOpen((v) => !v)} className="cursor-pointer py-1 hover:opacity-75">Menú {menuOpen ? "−" : "+"}</button>
@@ -44,7 +44,7 @@ export default function HomePage() {
           <button type="button" onClick={() => setModal({ tab: "reserva", id: "sentidos" })} className="justify-self-end bg-[#9C6B73] px-3.5 py-1.5 cursor-pointer">Reservar</button>
         </nav>
 
-      </section>
+      </div>
       <section className="px-4 md:px-6 pt-16 pb-10">
         <p className="f-mono text-[10px] uppercase text-[#F2ECE4]/60 mb-5">Elige tu pausa · Explora y aparta</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-1.5">
