@@ -172,7 +172,7 @@ export function BloquePagos({
           className="bg-transparent border-0 p-0 f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] hover:text-[#F2ECE4] cursor-pointer">
           Descargar nota
         </button>
-        <button type="button" onClick={enviarWhatsApp} className="bg-transparent border-0 p-0 f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] underline underline-offset-4 decoration-[#9C6B73] hover:text-[#F2ECE4] cursor-pointer">Enviar a WhatsApp</button>
+        <a href={waUrl(msg)} target="_blank" rel="noopener noreferrer" className="inline-block f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] underline underline-offset-4 decoration-[#9C6B73] hover:text-[#F2ECE4]">Enviar a WhatsApp</a>
       </div>
     </div>
   );
