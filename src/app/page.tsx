@@ -25,7 +25,7 @@ export default function HomePage() {
         </div>
       )}
       <section className="relative h-screen w-full overflow-hidden bg-[#486B78]">
-        <img src={ESCENAS[5].img} alt="NIIMA" className="h-full w-full object-cover object-center opacity-90" />
+
         <div className="absolute inset-0 bg-gradient-to-t from-[#0F1315]/55 via-transparent to-[#0F1315]/30" />
                 <nav style={{ opacity: navOp, pointerEvents: navOp < 0.08 ? "none" : "auto" }} className="fixed top-0 inset-x-0 z-30 transition-opacity duration-200 grid grid-cols-3 items-center px-6 md:px-10 py-6 f-mono text-[10px] uppercase">
           <div className="relative justify-self-start" onMouseEnter={() => setMenuOpen(true)} onMouseLeave={() => setMenuOpen(false)}>
@@ -43,7 +43,7 @@ export default function HomePage() {
           <button type="button" onClick={() => { setModal(null); setMenuOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label="Volver al inicio" className="justify-self-center cursor-pointer"><img src="/images/niima-logo-claro.png" alt="NIIMA" className="w-24 h-auto" /></button>
           <button type="button" onClick={() => setModal({ tab: "reserva", id: "sentidos" })} className="justify-self-end bg-[#9C6B73] px-3.5 py-1.5 cursor-pointer">Reservar</button>
         </nav>
-        <div className="absolute bottom-3 inset-x-0 z-10"><LogoNiima onClick={() => setModal({ tab: "catalogo", id: "sentidos" })} onHover={(a) => setCur((c) => ({ ...c, txt: a ? "Conocer la esencia" : "" }))} /></div>
+
       </section>
       <section className="px-4 md:px-6 pt-16 pb-10">
         <p className="f-mono text-[10px] uppercase text-[#F2ECE4]/60 mb-5">Elige tu pausa · Explora y aparta</p>
@@ -54,13 +54,13 @@ export default function HomePage() {
             ["talleres", "Cursos y talleres", 3],
             ["residencias", "Estancias", 2],
             ["capacitacion", "Capacitación y consultoría", 4],
-            ["comunidad", "Eventos y alianzas", 5],
+            ["comunidad", "Eventos y alianzas", "/images/lam-eventos-y-alianzas.webp"],
           ] as const).map(([secKey, label, idx]) => (
             <button key={secKey} type="button" onClick={() => setModal({ tab: secKey, id: secKey })}
               onMouseEnter={() => setCur((c) => ({ ...c, txt: `Explorar ${label}` }))}
               onMouseLeave={() => setCur((c) => ({ ...c, txt: "" }))}
               className="hana-card relative aspect-[16/10] overflow-hidden bg-[#1A2124] block text-left cursor-pointer border-0 p-0">
-              <img src={ESCENAS[idx].img} alt={label} className="hana-img" />
+              <img src={typeof idx === "string" ? idx : ESCENAS[idx].img} alt={label} className="hana-img" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent" />
               <span className="absolute bottom-5 left-5 f-serif text-2xl md:text-3xl text-[#F2ECE4]">{label}</span>
             </button>
