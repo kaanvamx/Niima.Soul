@@ -15,7 +15,7 @@ export const DATOS_PAGO = {
 export const waUrl = (mensaje: string) =>
   "https://wa.me/" + DATOS_PAGO.whatsapp + "?text=" + encodeURIComponent(mensaje);
 
-export async function notificarCorreo(asunto: string, datos: Record<string, string | number>) {
+export async function notificarCorreo(asunto: string, datos: Record<string, string | number>, comprobante?: File | null) {
   const folioNota = "NIIMA-" + Date.now().toString().slice(-6);
   const correoCliente = String(datos.correo || "").trim();
   const comprobanteNombre = String(datos.comprobante || "").trim();
@@ -104,7 +104,7 @@ export function BloquePagos({
   metodo: string; programa: string; fecha: string; personas: number; anticipo: number;
 }) {
   const [pasarela, setPasarela] = useState<"stripe" | "mercadopago" | "paypal">("stripe");
-  const [archivo, setArchivo] = useState("");
+  const [archivo, setArchivo] = useState(""); const [compFile, setCompFile] = useState<File | null>(null);
   const [copiada, setCopiada] = useState(false);
   const monto = "$" + new Intl.NumberFormat("es-MX", { maximumFractionDigits: 0 }).format(anticipo) + " MXN";
   const msg = `Hola, adjunto mi comprobante (${archivo || "por enviar"}) de primera reservación (12%: ${monto}) para ${programa}. Fecha tentativa: ${fecha || "Por definir"}. Participantes: ${personas}. Método: ${metodo}${metodo === "Enlace de pago" ? " (" + pasarela + ")" : ""}.`;
@@ -114,6 +114,8 @@ export function BloquePagos({
     setCopiada(true);
     setTimeout(() => setCopiada(false), 2000);
   };
+  const bajarPdf = () => { descargarNota({ programa, fecha, personas, metodo: metodo === "Enlace de pago" ? `Enlace (${etiquetas[pasarela]})` : metodo, monto, archivo }); };
+  const enviarWhatsApp = () => { bajarPdf(); window.open(waUrl(msg), "_blank", "noopener,noreferrer"); };
   return (
     <div className="space-y-4 border-t border-white/15 pt-4 text-xs leading-relaxed">
       <div className="space-y-2.5">
@@ -155,7 +157,7 @@ export function BloquePagos({
           name="comprobante"
           required
           accept="image/*,application/pdf"
-          onChange={(e) => setArchivo(e.target.files?.[0]?.name || "")}
+          onChange={(e) => { const f = e.target.files?.[0] || null; setCompFile(f); setArchivo(f?.name || ""); }}
           className="block w-full text-[11px] text-[#F2ECE4]/80 file:mr-3 file:border file:border-[#E8D5C4]/30 file:bg-transparent file:px-3 file:py-1.5 file:text-[10px] file:uppercase file:text-[#E8D5C4] file:cursor-pointer"
         />
         {archivo && <span className="block text-[11px] text-[#E8D5C4]">Archivo listo: {archivo}</span>}
@@ -163,21 +165,19 @@ export function BloquePagos({
 
       <div className="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-3">
         <button type="button"
-          onClick={() => descargarNota({ programa, fecha, personas, metodo: metodo === "Enlace de pago" ? `Enlace (${etiquetas[pasarela]})` : metodo, monto, archivo })}
+          onClick={bajarPdf}
           className="bg-transparent border-0 p-0 f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] hover:text-[#F2ECE4] cursor-pointer">
           Descargar nota
         </button>
-        <a href={waUrl(msg)} target="_blank" rel="noopener noreferrer"
-          className="inline-block f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] underline underline-offset-4 decoration-[#9C6B73] hover:text-[#F2ECE4]">
-          Enviar a WhatsApp
-        </a>
-        <a href={`mailto:${DATOS_PAGO.correo}?subject=${encodeURIComponent("Comprobante NIIMA.soul - " + programa)}&body=${encodeURIComponent(msg)}`} className="inline-block f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] underline underline-offset-4 decoration-[#9C6B73] hover:text-[#F2ECE4]">Enviar por correo</a>
+        <button type="button" onClick={enviarWhatsApp} className="bg-transparent border-0 p-0 f-mono text-[10px] uppercase tracking-[0.12em] text-[#E8D5C4] underline underline-offset-4 decoration-[#9C6B73] hover:text-[#F2ECE4] cursor-pointer">Enviar a WhatsApp</button>
       </div>
     </div>
   );
 }
 
 export function WhatsAppFlotante() {
+
+
   return (
     <a
       href={waUrl("Hola, me gustaría recibir orientación sobre NIIMA.soul.")}

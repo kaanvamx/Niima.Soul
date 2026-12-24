@@ -48,7 +48,7 @@ export default function ServicioPage({ params }: { params: Promise<{ id: string 
       correo: String(d.get("correo") || "").trim(), whatsapp: String(d.get("whatsapp") || "").trim(),
       acepta_terminos_reservas: true, acepta_privacidad_cookies: true, consiente_aviso_salud: true,
     }]);
-    if (!error) { const nota = await notificarCorreo("Nueva reserva NIIMA.soul — " + f.titulo, { programa: f.titulo, modalidad: pago, participantes: personas, total_mxn: total, anticipo_12_mxn: anticipo, nombre: String(d.get("nombre") || ""), correo: String(d.get("correo") || ""), whatsapp: String(d.get("whatsapp") || "") }); window.open(waUrl(`Nueva reserva ${nota.folioNota}: ${f.titulo} (${pago}), ${personas} persona(s). Primera reservación 12%: $${anticipo.toLocaleString("es-MX")} MXN. Nombre: ${String(d.get("nombre") || "")}`), "_blank", "noopener,noreferrer"); }
+    if (!error) { const nota = await notificarCorreo("Nueva reserva NIIMA.soul — " + f.titulo, { nombre: String(d.get("nombre") || ""), correo: String(d.get("correo") || ""), whatsapp: String(d.get("whatsapp") || ""), programa: f.titulo, fecha: String(d.get("fecha") || "Por definir"), participantes: personas, modalidad: pago, anticipo_12_mxn: "$" + anticipo.toLocaleString("es-MX") + " MXN" }, d.get("comprobante") as File | null); window.open(waUrl(`Nueva reserva ${nota.folioNota}: ${f.titulo} (${pago}), ${personas} persona(s). Primera reservación 12%: $${anticipo.toLocaleString("es-MX")} MXN. Nombre: ${String(d.get("nombre") || "")}`), "_blank", "noopener,noreferrer"); }
     setMsg(error ? error.message : `Registro guardado (${pago}). Primera reservación 12%: $${anticipo.toLocaleString("es-MX")} MXN.`);
   };
   return (
