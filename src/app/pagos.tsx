@@ -15,17 +15,20 @@ export const DATOS_PAGO = {
 export const waUrl = (mensaje: string) =>
   "https://wa.me/" + DATOS_PAGO.whatsapp + "?text=" + encodeURIComponent(mensaje);
 
-export async function notificarCorreo(asunto: string, datos: Record<string, string | number>, comprobante?: File | null) {
+export async function notificarCorreo(
+  asunto: string,
+  datos: Record<string, string | number>,
+  comprobante?: File | null
+) {
   const folioNota = "NIIMA-" + Date.now().toString().slice(-6);
-  const correoCliente = String(datos.correo || "").trim();
-  const comprobanteNombre = String(datos.comprobante || "").trim();
-  try {
-    await fetch("/api/notificar", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ asunto, folioNota, correoCliente, datos, comprobanteNombre }),
-    });
-  } catch {}
+  const fd = new FormData();
+  fd.append("asunto", asunto);
+  fd.append("folioNota", folioNota);
+  fd.append("datos", JSON.stringify(datos));
+  if (comprobante && comprobante.size > 0) {
+    fd.append("comprobante", comprobante, comprobante.name);
+  }
+  try { await fetch("/api/notificar", { method: "POST", body: fd }); } catch {}
   return { folioNota };
 }
 
