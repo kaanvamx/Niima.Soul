@@ -8,7 +8,7 @@ export const ESCENAS = [
   { id: "sendero", tag: "EXPERIENCIA · ENE–DIC", titulo: "Escucha del alma", sub: "Respiración, silencio guiado y vereda matinal entre encinos.", img: "/images/lam-02b-sendero-silencio.webp", dur: "2 días", precio: 4500, folio: "02-calendario", ciclo: "todo-el-anio" },
   { id: "oficios", tag: "TALLER · ENE–DIC", titulo: "Tintes y fuego lento", sub: "Pigmentos minerales, hongos silvestres y cocina tradicional Mixteca.", img: "/images/lam-03a-pigmentos-papel.webp", dur: "2 días", precio: 3500, folio: "04-oficios", ciclo: "todo-el-anio" },
   { id: "cocina", tag: "TALLER · JUL–OCT", titulo: "Cocina de lluvia", sub: "Hongos silvestres, quelites e ingredientes de temporada al comal.", img: "/images/lam-03b-cocina-lenta.webp", dur: "2 días", precio: 4500, folio: "04-oficios", ciclo: "lluvias-jun-oct" },
-  { id: "casa", tag: "ANFITRIONES · ÑUU SAVI", titulo: "Itahi y Sil", sub: "Diálogo biocultural, desarrollo humano y hospitalidad comunitaria.", img: "/images/lam-01b-retrato-casa.webp", dur: "1n / 2d", precio: 3800, folio: "02-calendario", ciclo: "seco-niebla-nov-abr" },
+  { id: "casa", tag: "ANFITRIONES · ÑUU SAVI", titulo: "Itahi y Sil", sub: "Diálogo biocultural, desarrollo humano y hospitalidad comunitaria.", img: "/images/ruta/tu-imagen.jpg", dur: "1n / 2d", precio: 3800, folio: "02-calendario", ciclo: "seco-niebla-nov-abr" },
 ];
 export function LluviaCanvas({ activo }: { activo: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
