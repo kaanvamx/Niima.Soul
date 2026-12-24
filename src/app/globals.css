@@ -45,3 +45,11 @@ html, body { margin: 0; padding: 0; background: #F2ECE4; color: #486B78; font-fa
 .niima-cine {
   animation: niimaCine 26s ease-in-out infinite;
 }
+
+@keyframes niimaLogoOficial {
+  0% { opacity: 0; clip-path: inset(0 100% 0 0); transform: scale(0.96); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); transform: scale(1); }
+}
+img[src*="niima-logo"] {
+  animation: niimaLogoOficial 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
